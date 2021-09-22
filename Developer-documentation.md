@@ -3,7 +3,9 @@
 
 ## Web felulet
 
-**[Django](https://www.djangoproject.com/)**: Python alapu web server framework
+**[Django](https://www.djangoproject.com/)**: Python alapu webserver framework
+
+### Setting up the webserver
 
 > `mkdir [project folder]`
 >
