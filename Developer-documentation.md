@@ -30,6 +30,8 @@
 
 ### Setting up the webserver
 
+Adatbázis: `**SQLite**`
+
 > `mkdir [project folder]`
 >
 > `pip3 install django`
