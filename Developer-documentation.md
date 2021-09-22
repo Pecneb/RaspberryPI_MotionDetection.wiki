@@ -30,10 +30,10 @@
 
 ### Setting up the webserver
 
- `mkdir [project folder]`
+ ``mkdir [project folder]``
 
- `pip3 install django`
+ ``pip3 install django``
 
- `python3 manage.py startproject`
+ ``python3 manage.py startproject``
 
- `python3 manage.py startapp`
+ ``python3 manage.py startapp``
