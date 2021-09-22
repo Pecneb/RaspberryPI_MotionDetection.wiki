@@ -30,7 +30,7 @@
 
 ### Setting up the webserver
 
-Adatbázis: `**SQLite**`
+Adatbázis: **`SQLite`**
 
 > `mkdir [project folder]`
 >
