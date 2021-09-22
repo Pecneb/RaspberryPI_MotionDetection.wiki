@@ -5,7 +5,7 @@
 
 **[Django](https://www.djangoproject.com/)**: Python alapu web server framework
 
-> `mkdir [project folder]
+> `mkdir [project folder]`
 >
 > `pip3 install django`
 >
