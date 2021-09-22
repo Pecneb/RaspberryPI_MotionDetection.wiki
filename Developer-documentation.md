@@ -22,7 +22,7 @@
 ## Dependencies
 
 - RPi.GPIO
-    - `sudo pip install RPi.GPIO
+    - `sudo pip install RPi.GPIO`
 
 ## Web felulet
 
