@@ -28,12 +28,15 @@
 
 **[Django](https://www.djangoproject.com/)**: Python alapu webserver framework
 
-### Setting up the webserver
+### Setting up the webserver: **[Tutorial](https://docs.djangoproject.com/en/3.2/intro/tutorial01/)**
 
  ``mkdir [project folder]``
 
  ``pip3 install django``
 
- ``python3 manage.py startproject``
+ ``django-admin startproject raspberrypi``
 
- ``python3 manage.py startapp``
+ ``cd raspberrypi``
+
+ ``python3 manage.py startapp piSec``
+
