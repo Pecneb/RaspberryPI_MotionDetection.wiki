@@ -24,7 +24,7 @@
 - RPi.GPIO
     - `sudo pip install RPi.GPIO`
 
-## Web felulet
+## Web
 
 **[Django](https://www.djangoproject.com/)**: Python alapu webserver framework
 
