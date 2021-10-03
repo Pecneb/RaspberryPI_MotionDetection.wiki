@@ -26,5 +26,7 @@
 
 ## Web
 
-**Apache2 Http server
+**Apache2 Http server configuration**
 
+> sudo apt update && apt upgrade
+> sudo apt install apache2
