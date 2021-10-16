@@ -19,10 +19,20 @@
 
 > Raspberry PI OS / Raspbian
 
-## Dependencies
+## Sensors
 
-- RPi.GPIO
-    - `sudo pip install RPi.GPIO`
+- 1x LED
+- 1x PIR Motion Detector
+- 1x BUZZER
+- 1x Touch Sensor
+
+## Dependencies (Python libraries)
+
+- `RPi.GPIO`
+- `smtplib`
+- `ssl`
+
+## Modules
 
 ## Web
 
