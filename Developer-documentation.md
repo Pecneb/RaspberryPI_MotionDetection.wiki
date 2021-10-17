@@ -32,7 +32,13 @@
 - `smtplib`
 - `ssl`
 
-## Modules
+## Main idea
+
+`server.py` module: start the program on command line.  
+`raspberrypi_init.py`: server calls this module, and initialize GPIO pins for sensors.  
+`led_sensor.py`: main focus for this module, is to make the operation of leds easier.  
+`buzzer_sensor.py`: same as `led_sensor.py` just for the buzzer sensor.
+`pimail.py`: class for sending email notifications.  
 
 ## Web
 
