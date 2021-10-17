@@ -25,6 +25,7 @@
 - 1x PIR Motion Detector
 - 1x BUZZER
 - 1x Touch Sensor
+- 1x Web Camera
 
 ## Dependencies (Python libraries)
 
@@ -39,6 +40,8 @@
 `led_sensor.py`: main focus for this module, is to make the operation of leds easier.  
 `buzzer_sensor.py`: same as `led_sensor.py` just for the buzzer sensor.
 `pimail.py`: class for sending email notifications.  
+`auth.py`: authenticate user with touch sensor  
+`notifcation.py`: send email notification about event detected, alert notification if person did not authenticate him-/herself.  
 
 ## Web
 
