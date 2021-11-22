@@ -43,9 +43,11 @@
 `auth.py`: authenticate user with touch sensor  
 `notifcation.py`: send email notification about event detected, alert notification if person did not authenticate him-/herself.  
 
-## Web
+## SQLite
 
-**Apache2 Http server configuration**
+SQLite is an easy to use on premise SQL Database.  
+SQLite can be programmed thru SQLite API calls.
 
-> sudo apt update && apt upgrade  
-> sudo apt install apache2
+Before using the program, run `db_conf.py` script.  
+This initializes the Database to /sqlite/db/rpi.db.
+It creates 2 tables, users and events.  
