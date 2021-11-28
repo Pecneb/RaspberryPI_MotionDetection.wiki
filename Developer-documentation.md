@@ -101,7 +101,7 @@ It creates 2 tables, users and events.
 
 OpenCV computer vision library
 
-## Modules:
+### Modules:
   
   - `main.py`
       - The software can be started with the `main.py` file, that takes additional arguments.
@@ -116,31 +116,15 @@ OpenCV computer vision library
   - `optical_flow.py`
       - Just an optical flow testing script, for later use.
 
-## User guide:
-
-```
-
-python.exe .\src\main.py --help
-usage: main.py [-h] [--input INPUT] [--algo {KNN,MOG2}]
-
-Security Camera with motion detection.(quit with 'q')
-
-optional arguments:
-  -h, --help         show this help message and exit
-  --input INPUT      path to the video source (webcam is default).
-  --algo {KNN,MOG2}  Choose the background subtraction algorythm MOG2 or KNN
-
-```
-
-## `main.py`
+### `main.py`
 
 This is the user interface of the program. The user can specify the video source input, the algorithm of the background subtraction and the type of the motion detecting. And the library i have used for this, is `argparse`.
 
-## `bgsub.py`
+### `bgsub.py`
 
 This is the brain of the program. The `main.py` module calls `bgsub.py` to start the whole process. `bgsub.py` takes agruments `bgsub(vsrc, algo)`. `vsrc` is the path to the video file or the camera. `algo` is the backgroundsubtraction algorythm, it can be MOG2 or KNN.
 
-### Using the Backgroundsubtractor classes:
+#### Using the Backgroundsubtractor classes:
 
 ```python
 
@@ -219,7 +203,7 @@ For the algorith, we must pass an old frame and the next frame. On these frames 
                 p0 = good_new.reshape(-1,1,2)
 ```
 
-## `occupation.py`
+### `occupation.py`
 
 The purpose of this module, to make sure if theres any major object moving in the frame, for example: animals, humans, bicycles, cars, etc... This way we dont have to appy any contour detecion algorythm, so we can save precious resources. `is_occupied(frame, threshold)` Frame: the input image, this should be a foreground mask. Threshold: with this argument, we can adjust the sensitivity of the detection in range 0 - 10000. the smaller the number, the smaller motion can be detected. 
 
