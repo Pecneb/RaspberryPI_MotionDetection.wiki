@@ -87,6 +87,8 @@ Create virtual environment
 `pimail.py`: class for sending email notifications.  
 `auth.py`: authenticate user with touch sensor  
 `notifcation.py`: send email notification about event detected, alert notification if person did not authenticate him-/herself.  
+`registerAdmin.py`: register admin to database on command line
+`registerUser.py`: register user to database on command line
 
 ## SQLite
 
