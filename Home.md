@@ -12,3 +12,12 @@ If git is not already installed, install it.
 You can either download the Program as a ZIP file or
 > git clone https://github.com/Pecneb/RaspberryPI_MotionDetection.git
 
+For running python programs it is a common practice to make a virtual environment.
+
+### Creating virtual environment for 
+
+Use the ./install.sh script or do it manually
+
+#### Manual installation
+
+TODO: Write down installation process
