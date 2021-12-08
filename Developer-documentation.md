@@ -76,6 +76,27 @@ Create virtual environment
 
 ### Install dependencies
 
+#### Libraries / Modules
+click  
+colorzero  
+cycler  
+Flask  
+fonttools  
+itsdangerous  
+Jinja2  
+kiwisolver  
+MarkupSafe  
+numpy  
+packaging  
+Pillow  
+pyparsing  
+python-dateutil  
+setuptools-scm  
+six  
+tomli  
+Werkzeug  
+
+#### Install with his command command
 > pip install -r requirements.txt
 
 ## Main idea
@@ -97,7 +118,11 @@ SQLite can be programmed thru SQLite API calls.
 
 Before using the program, run `db_conf.py` script.  
 This initializes the Database to /sqlite/db/rpi.db.
-It creates 2 tables, users and events.  
+It creates 2 tables, users and events. With `db_operations.py` the database can be accessed through python.
+
+## Webpage
+
+For the webpage, i used **[Flask](https://flask.palletsprojects.com/en/2.0.x/quickstart/)**. A python based web framework. The code for the webpage, can be found in the web/ directory. The js and css is in the static/ dir. In the templates/ are the html files. The `webserver.py` handles all the requests.
 
 ## Camera module
 
