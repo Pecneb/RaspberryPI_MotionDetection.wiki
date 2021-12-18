@@ -60,3 +60,9 @@ Reload bashrc
 Create virtual environment  
 
 > $ mkvirtualenv cv -p python3  
+
+### Install Python modules
+
+To install Python modules, use pip, python's packet manager.
+
+>pip install -r requirements.txt
