@@ -75,7 +75,22 @@ You can register your email on the webapp or use the  `registerAdmin.py` and `re
 
 The admin accounts email will be used to send the notifications from. (Make a gmail account for the RaspberryPI. Go to settings -> Security and turn on **Less secure app access**
 
-TODO: Admin registration guide
+`usage: registerAdmin.py [-h] [--username USERNAME] --email EMAIL --password
+                        PASSWORD
+
+Register Admin account to send notification emails from it.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --username USERNAME, -U USERNAME
+                        Optional agrument. Default is Administrator
+  --email EMAIL, -E EMAIL
+                        This email will be used to send notification emails
+                        from.
+  --password PASSWORD, -P PASSWORD
+                        Password of the email account. The program have to
+                        access the account to send emails.
+`
 
 ### User registration
 
