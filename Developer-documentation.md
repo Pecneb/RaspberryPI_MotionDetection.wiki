@@ -15,7 +15,7 @@
 - H.265 (4kp60 decode), H264 (1080p60 decode, 1080p30 encode)
 - OpenGL ES 3.1, Vulkan 1.0
 
-#### Operacios rendszer
+#### OS
 
 > Raspberry PI OS / Raspbian
 
