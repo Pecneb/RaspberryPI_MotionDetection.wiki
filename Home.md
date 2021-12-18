@@ -111,3 +111,7 @@ optional arguments:
 
 ```
 
+### Web Registration
+
+Accounts can be also registered on the http://localhost:5000/regsiter webapge of the app.
+
