@@ -66,3 +66,16 @@ Create virtual environment
 To install Python modules, use pip, python's packet manager.
 
 >pip install -r requirements.txt
+
+## Register for email notification
+
+You can register your email on the webapp or use the  `registerAdmin.py` and `registerUser.py` modules on command line.
+
+### Admin registration
+
+TODO: Admin registration guide
+
+### User registration
+
+TODO: User registration guide
+
