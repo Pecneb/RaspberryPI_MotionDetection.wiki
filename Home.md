@@ -83,7 +83,7 @@ Register Admin account to send notification emails from it.
 optional arguments:
   -h, --help            show this help message and exit
   --username USERNAME, -U USERNAME
-                        Optional agrument. Default is Administrator
+                        Optional argument. Default is Administrator
   --email EMAIL, -E EMAIL
                         This email will be used to send notification emails
                         from.
@@ -104,7 +104,7 @@ Register Admin account to send notification emails from it.
 optional arguments:
   -h, --help            show this help message and exit
   --username USERNAME, -U USERNAME
-                        Optional agrument. Default is Administrator
+                        Optional argument. Default is Administrator
   --email EMAIL, -E EMAIL
                         This email will be used to send notification emails
                         from.
@@ -113,5 +113,8 @@ optional arguments:
 
 ### Web Registration
 
-Accounts can be also registered on the http://localhost:5000/regsiter webapge of the app.
+User accounts can be also registered on the http://SERVER_IP:5000/register webpage of the app.
 
+## Starting the app
+
+The `start.sh` script starts the 3 modules (sensors, security camera, webserver). To stop the sensors and the webserver press `Ctrl^C` and to stop the security camera press `q`.
