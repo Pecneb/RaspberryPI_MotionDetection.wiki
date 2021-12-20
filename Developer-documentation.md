@@ -102,11 +102,141 @@ Werkzeug
 ## Main idea
 
 `server.py` module: start the program on command line.  
+```python
+from gpio_init import PIR, init, cleanup, LED
+import led_sensor as led
+import RPi.GPIO as gpio
+import alert
+import time
+
+gpio.setwarnings(False)
+
+def main():
+    # initialize the board pins
+    init()
+    
+    # start main program loop
+    try:
+        # start pir sensor, and look out for any motion in room
+        # when pir sends signal then start_alert is called
+        while True:
+            signal = gpio.wait_for_edge(PIR, gpio.RISING, timeout=2000)
+            if signal == None:
+                # red LED blinking if the program is on and there is no motion sensed
+                led.on(LED)
+                time.sleep(1)
+                led.off(LED)
+                time.sleep(1)
+            else:
+                # pir sensed motion so the alert sequence is started
+                alert.start_alert()
+    # the program can be shut down with Ctrl^C
+    except KeyboardInterrupt:
+        # reset pins
+        cleanup()
+
+if __name__ == "__main__":
+    main()
+```
 `raspberrypi_init.py`: server calls this module, and initialize GPIO pins for sensors.  
+```python
+import RPi.GPIO as gpio
+
+"""
+Here we can set up the gpio pins of the RaspberryPI.
+The global variables below can be changed.
+"""
+LED = 8
+GREEN = 10 
+YELLOW = 11 
+PIR = 12 
+BUZZER = 13 
+TOUCH = 15 
+
+def init():
+    print("Initialize board...")
+    # set up the board mode
+    gpio.setmode(gpio.BOARD)
+    gpio.setwarnings(False)
+    
+    '''
+    Here we set up the ports, which is gonna be in and out.
+    '''
+    gpio.setup(LED, gpio.OUT)
+    gpio.setup(YELLOW, gpio.OUT)
+    gpio.setup(GREEN, gpio.OUT)
+    gpio.setup(PIR, gpio.IN)
+    gpio.setup(BUZZER, gpio.OUT)
+    gpio.setup(TOUCH, gpio.IN)
+    print("Initialized!")
+
+def cleanup():
+    # reset board pins
+    # the cleanup() function resets the pins status 
+    print("Exiting...")
+    gpio.cleanup()
+    print("Exited successfully")
+```
 `led_sensor.py`: main focus for this module, is to make the operation of leds easier.  
-`buzzer_sensor.py`: same as `led_sensor.py` just for the buzzer sensor.
+`buzzer_sensor.py`: same as `led_sensor.py` just for the buzzer sensor.  
 `pimail.py`: class for sending email notifications.  
-`auth.py`: authenticate user with touch sensor  
+`auth.py`: authenticate user with touch sensor, here we can follow trhu the authentication protocol  
+```python
+import RPi.GPIO as gpio
+from gpio_init import LED, YELLOW, GREEN, TOUCH, BUZZER
+import time
+import led_sensor as led
+import buzzer_sensor as buzzer
+from notification import make_notif
+from event import Event
+
+def authenticate() -> bool:
+    '''
+    user have 10 seconds to authenticate,  
+    then the system sends an email notification
+    '''
+    print("Authentication process started!")
+    
+    auth_success = False
+    notification = Event()
+
+    # touch sensor waits for finger print input for 10 sec
+    signal = gpio.wait_for_edge(TOUCH, gpio.RISING, timeout=10000)
+    # if no finger print was given send alert msg
+    if signal == None:
+        # send email notif if theres no signal
+        print("Authentication failed, alert notification sent!")
+        make_notif(notification, auth_success)
+        return auth_success
+    # continue auth process
+    else:
+        led.off(LED) # red led off
+        led.on(YELLOW) # yellow led on
+        
+        # hold finger onto sensor for 2 seconds
+        now = time.time()
+        target = now + 2
+        while now < target:
+            if gpio.input(TOUCH) != gpio.HIGH:
+                print("Authentication failed, alert notification sent!")
+                led.off(YELLOW)
+                make_notif(notification, auth_success)
+                return auth_success
+            time.sleep(0.5)
+            now = time.time()
+
+        # auth success
+        auth_success = True
+        make_notif(notification, auth_success)
+        led.off(YELLOW) # yellow led off
+        led.on(GREEN) # green led on
+        print("Authentication success, welcome home!")
+        print("Auth success msg sent!")
+        time.sleep(2)
+        led.off(GREEN)
+        buzzer.off(BUZZER)
+        return auth_success
+```
 `notifcation.py`: send email notification about event detected, alert notification if person did not authenticate him-/herself.  
 `registerAdmin.py`: register admin to database on command line
 `registerUser.py`: register user to database on command line
