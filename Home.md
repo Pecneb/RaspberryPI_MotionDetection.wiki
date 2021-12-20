@@ -2,6 +2,18 @@
 
 For this project you will need a RaspberryPI 4 with at least 2GB of memory, 16GB SD Card, Ethernet Cable or WIFI capability. Sensors: PIR motion sensor, some kind of button or touch sensor, a buzzer, 1x green led 1x yellow led and 1x red led. Some jumper cables and a breadboard. At last you will need some kind of camera (usb webcam is enough), if you want to use the Security camera feature.  
 
+![gpio pins](https://github.com/Pecneb/RaspberryPI_MotionDetection/blob/master/gpiopinsraspberry4.jpg)
+
+plug LED to pin 8  
+plug GREEN LED to pin 10  
+plug YELLOW LED to pin 11  
+plug PIR to pin 12  
+plug BUZZER to pin 13  
+plug TOUCH sensor to pin 15  
+
+These are the default gpio pin settings, but you can change them in `gpio_init.py` script.  
+
+
 ## Installing
 
 The installing procedure can be done in console.  
