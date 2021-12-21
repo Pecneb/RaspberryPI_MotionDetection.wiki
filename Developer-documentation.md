@@ -463,7 +463,7 @@ Just type `python3 src/server.py` then it starts, to stop it press Ctrl^C.
 
 ## Here are some photos about the prototype
 
-![Photo1](![gpio pins](https://github.com/Pecneb/RaspberryPI_MotionDetection/blob/master/IMG_20211221_162110.jpg))
-![Photo1](![gpio pins](https://github.com/Pecneb/RaspberryPI_MotionDetection/blob/master/IMG_20211221_162121.jpg))
-![Photo1](![gpio pins](https://github.com/Pecneb/RaspberryPI_MotionDetection/blob/master/IMG_20211221_162126.jpg))
-![Photo1](![gpio pins](https://github.com/Pecneb/RaspberryPI_MotionDetection/blob/master/IMG_20211221_162133.jpg))
+![Photo1](https://github.com/Pecneb/RaspberryPI_MotionDetection/blob/master/IMG_20211221_162110.jpg)
+![Photo1](https://github.com/Pecneb/RaspberryPI_MotionDetection/blob/master/IMG_20211221_162121.jpg)
+![Photo1](https://github.com/Pecneb/RaspberryPI_MotionDetection/blob/master/IMG_20211221_162126.jpg)
+![Photo1](https://github.com/Pecneb/RaspberryPI_MotionDetection/blob/master/IMG_20211221_162133.jpg)
