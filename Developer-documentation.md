@@ -460,3 +460,10 @@ For the webservert u can do the same, `python3 web/webserver.py` ...
 
 The `src/server.py` part of the program can be ran in the foreground.  
 Just type `python3 src/server.py` then it starts, to stop it press Ctrl^C.
+
+## Here are some photos about the prototype
+
+![Photo1](![gpio pins](https://github.com/Pecneb/RaspberryPI_MotionDetection/blob/master/IMG_20211221_162110.jpg))
+![Photo1](![gpio pins](https://github.com/Pecneb/RaspberryPI_MotionDetection/blob/master/IMG_20211221_162121.jpg))
+![Photo1](![gpio pins](https://github.com/Pecneb/RaspberryPI_MotionDetection/blob/master/IMG_20211221_162126.jpg))
+![Photo1](![gpio pins](https://github.com/Pecneb/RaspberryPI_MotionDetection/blob/master/IMG_20211221_162133.jpg))
