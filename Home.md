@@ -129,4 +129,19 @@ User accounts can be also registered on the http://SERVER_IP:5000/register webpa
 
 ## Starting the app
 
-The `start.sh` script starts the 3 modules (sensors, security camera, webserver). To stop the sensors and the webserver press `Ctrl^C` and to stop the security camera press `q`.
+The `start.sh` script starts the 3 modules (sensors, security camera, webserver). To stop the sensors and the webserver press `Ctrl^C` and to stop the security camera press `q`. <-- these steps are only experimental, this is not ready to use in deployment.
+
+### Manual start and stop
+
+I tried using bash scripts to start and stop the program, but its not 100%. So i must research how to do that. Also i could use multithreading in python. There are many possibilities. For now it is the best to start the program manually.  
+To do this first we should start the camera module. The & at the end puts the program in the background.  
+
+```
+python3 src/src_cam/main.py --input /dev/video0 &
+```
+
+With the `jobs -p` command you can list the running processes then with the `kill -9` command it can be stopped.  
+For the webservert u can do the same, `python3 web/webserver.py` ...  
+
+The `src/server.py` part of the program can be ran in the foreground.  
+Just type `python3 src/server.py` then it starts, to stop it press Ctrl^C.
