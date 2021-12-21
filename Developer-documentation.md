@@ -101,7 +101,8 @@ Werkzeug
 
 ## Main idea
 
-`server.py` module: start the program on command line.  
+### `server.py` module: start the program on command line.  
+
 ```python
 from gpio_init import PIR, init, cleanup, LED
 import led_sensor as led
@@ -138,7 +139,9 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-`raspberrypi_init.py`: server calls this module, and initialize GPIO pins for sensors.  
+
+### `raspberrypi_init.py`: server calls this module, and initialize GPIO pins for sensors.  
+
 ```python
 import RPi.GPIO as gpio
 
@@ -177,10 +180,15 @@ def cleanup():
     gpio.cleanup()
     print("Exited successfully")
 ```
-`led_sensor.py`: main focus for this module, is to make the operation of leds easier.  
-`buzzer_sensor.py`: same as `led_sensor.py` just for the buzzer sensor.  
-`pimail.py`: class for sending email notifications.  
-`auth.py`: authenticate user with touch sensor, here we can follow trhu the authentication protocol  
+
+### `led_sensor.py`: main focus for this module, is to make the operation of leds easier.  
+
+### `buzzer_sensor.py`: same as `led_sensor.py` just for the buzzer sensor.  
+
+### `pimail.py`: class for sending email notifications.  
+
+### `auth.py`: authenticate user with touch sensor, here we can follow trhu the authentication protocol  
+
 ```python
 import RPi.GPIO as gpio
 from gpio_init import LED, YELLOW, GREEN, TOUCH, BUZZER
@@ -237,9 +245,69 @@ def authenticate() -> bool:
         buzzer.off(BUZZER)
         return auth_success
 ```
-`notifcation.py`: send email notification about event detected, alert notification if person did not authenticate him-/herself.  
-`registerAdmin.py`: register admin to database on command line
-`registerUser.py`: register user to database on command line
+
+### `notification.py`: send email notification about event detected, if person did or did not authenticate him-/herself.  
+
+```python
+from event import Event
+from pimail import Email
+from db_operations import admin2event, emails2event, add_event
+
+def make_notif(notif : Event, auth_succ : bool):
+    '''
+    make_notif function takes notif argument, which is an Event object and auth_succ argument, which is bool
+    '''
+    notif.auth_success(auth_succ) # this sets the auth_success attribute, wheter the user authenticated or not
+    title, msg = notif.create_notification()  # this creates the title and the body of the email notification message
+    adminCreds = admin2event() # admin credentials being queried from the SQLite DB
+    users = emails2event() # user emails being queried from the SQLite BD
+    if adminCreds is None:
+        '''
+        Check wheter there is an admin user or not.
+        '''
+        return None
+    adminEmail = adminCreds[0]
+    adminPass = adminCreds[1]
+    email = Email(adminEmail, title, msg, password=adminPass, to_emails=users) # create email object with the queried data
+    email.sendmail_securely() # send email notification via SSL encryption
+    add_event(notif._date, notif.getAuthInBit()) # add event to SQLite DB
+    return True
+```
+
+### `registerAdmin.py`: register admin to database on command line
+
+```
+usage: registerAdmin.py [-h] [--username USERNAME] --email EMAIL --password PASSWORD
+Register Admin account to send notification emails from it.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --username USERNAME, -U USERNAME
+                        Optional argument. Default is Administrator
+  --email EMAIL, -E EMAIL
+                        This email will be used to send notification emails
+                        from.
+  --password PASSWORD, -P PASSWORD
+                        Password of the email account. The program have to
+                        access the account to send emails.
+```
+
+### `registerUser.py`: register user to database on command line
+
+```
+usage: registerUser.py [-h] [--username USERNAME] --email EMAIL
+
+Register Admin account to send notification emails from it.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --username USERNAME, -U USERNAME
+                        Optional argument. Default is Administrator
+  --email EMAIL, -E EMAIL
+                        This email will be used to send notification emails
+                        from.
+
+```
 
 ## SQLite
 
