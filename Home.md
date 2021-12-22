@@ -145,3 +145,7 @@ For the webservert u can do the same, `python3 web/webserver.py` ...
 
 The `src/server.py` part of the program can be ran in the foreground.  
 Just type `python3 src/server.py` then it starts, to stop it press Ctrl^C.
+
+## Using the System
+
+When the system alarm is started hold finger onto touch sensor for 2 secs, wait the led to turn green. Then the system goes to stand by mode, then it can be restarted with the touch sensor.
